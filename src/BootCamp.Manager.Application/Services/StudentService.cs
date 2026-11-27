@@ -8,7 +8,8 @@ public class StudentService(IStudentRepository repository)
 {
     public async Task<List<StudentResponse>> GetAllAsync(CancellationToken ct) =>
         (await repository.GetAllAsync(ct)).Select(Map).ToList();
-    public async Task<StudentResponse> GetByIdAsync(int id, CancellationToken ct) => Map(await FindAsync(id, ct));
+    public async Task<StudentResponse> GetByIdAsync(int id, CancellationToken ct) => 
+        Map(await FindAsync(id, ct));
     public async Task<StudentResponse> CreateAsync(StudentRequest input, CancellationToken ct)
     {
         await CheckEmailAsync(input.Email, 0, ct);

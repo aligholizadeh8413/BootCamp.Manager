@@ -2,7 +2,9 @@ using BootCamp.Manager.Application.Interfaces;
 using BootCamp.Manager.Domain.Entities;
 using BootCamp.Manager.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+
 namespace BootCamp.Manager.Infrastructure.Repositories;
+
 public class EvaluationRepository(BootcampDbContext db) : IEvaluationRepository
 {
     public Task<List<Evaluation>> GetAllAsync(CancellationToken ct) =>

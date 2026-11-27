@@ -1,14 +1,16 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
+
 using BootCamp.Manager.Application.Interfaces;
 using BootCamp.Manager.Application.Services;
 using BootCamp.Manager.Infrastructure.Data;
 using BootCamp.Manager.Infrastructure.Repositories;
 using BootCamp.Manager.WebApi.Filters;
 using BootCamp.Manager.WebApi.Middleware;
-using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
 builder.Services.AddControllersWithViews(options => options.Filters.Add<ActionLoggingFilter>())
     .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(
         new JsonStringEnumConverter(allowIntegerValues: false)));
@@ -52,6 +54,7 @@ using (var scope = app.Services.CreateScope())
     var db = scope.ServiceProvider.GetRequiredService<BootcampDbContext>();
     await db.Database.MigrateAsync();
 }
+
 app.UseMiddleware<RequestLoggingMiddleware>();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseDefaultFiles();

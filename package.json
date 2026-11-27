@@ -1,7 +1,0 @@
-{
-   "private":true,
-   "type":"module",
-   "scripts": {
-      "test:demo":"node tests/demo.mjs"
-   }
-}

@@ -1,7 +1,9 @@
 using BootCamp.Manager.Application.DTOs;
 using BootCamp.Manager.Application.Services;
 using Microsoft.AspNetCore.Mvc;
+
 namespace BootCamp.Manager.WebApi.Controllers;
+
 [ApiController]
 [Route("api/instructors")]
 public class InstructorsController(InstructorService service) : ControllerBase

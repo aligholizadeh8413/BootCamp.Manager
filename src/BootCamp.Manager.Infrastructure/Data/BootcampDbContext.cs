@@ -1,6 +1,7 @@
 using BootCamp.Manager.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 namespace BootCamp.Manager.Infrastructure.Data;
+
 public class BootcampDbContext(DbContextOptions<BootcampDbContext> options) : DbContext(options)
 {
     public DbSet<Student> Students => Set<Student>();

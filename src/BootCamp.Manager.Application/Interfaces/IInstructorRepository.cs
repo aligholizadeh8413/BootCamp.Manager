@@ -1,5 +1,7 @@
 using BootCamp.Manager.Domain.Entities;
+
 namespace BootCamp.Manager.Application.Interfaces;
+
 public interface IInstructorRepository
 {
     Task<List<Instructor>> GetAllAsync(CancellationToken ct);

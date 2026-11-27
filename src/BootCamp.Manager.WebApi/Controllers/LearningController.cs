@@ -1,6 +1,8 @@
 using BootCamp.Manager.WebApi.Models;
 using Microsoft.AspNetCore.Mvc;
+
 namespace BootCamp.Manager.WebApi.Controllers;
+
 [Route("learning/mvc")]
 public class LearningController : Controller
 {

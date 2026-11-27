@@ -2,10 +2,10 @@ using BootCamp.Manager.Application.DTOs;
 using BootCamp.Manager.Application.Exceptions;
 using BootCamp.Manager.Application.Interfaces;
 using BootCamp.Manager.Domain.Entities;
+
 namespace BootCamp.Manager.Application.Services;
 
-public class SessionService(ISessionRepository sessions, IStudentRepository students,
-    IInstructorRepository instructors)
+public class SessionService(ISessionRepository sessions, IStudentRepository students, IInstructorRepository instructors)
 {
     public async Task<List<SessionResponse>> GetAllAsync(CancellationToken ct) =>
         (await sessions.GetAllAsync(ct)).Select(Map).ToList();
