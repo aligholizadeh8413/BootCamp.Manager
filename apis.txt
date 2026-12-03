@@ -1,0 +1,31 @@
+POST {{host}}/api/instructors
+GET {{host}}/api/instructors
+GET {{host}}/api/instructors/{{createInstructor.response.body.$.id}}
+PUT {{host}}/api/instructors/{{createInstructor.response.body.$.id}}
+
+POST {{host}}/api/students
+GET {{host}}/api/students
+GET {{host}}/api/students/{{createStudent.response.body.$.id}}
+PUT {{host}}/api/students/{{createStudent.response.body.$.id}}
+POST {{host}}/api/students
+
+POST {{host}}/api/sessions
+GET {{host}}/api/sessions
+GET {{host}}/api/sessions/{{createSession.response.body.$.id}}
+PUT {{host}}/api/sessions/{{createSession.response.body.$.id}}
+GET {{host}}/api/sessions/{{createSession.response.body.$.id}}/attendance
+PUT {{host}}/api/sessions/{{createSession.response.body.$.id}}/attendance
+PUT {{host}}/api/sessions/{{createSession.response.body.$.id}}/attendance
+
+POST {{host}}/api/evaluations
+GET {{host}}/api/evaluations
+GET {{host}}/api/evaluations/{{createEvaluation.response.body.$.id}}
+PUT {{host}}/api/evaluations/{{createEvaluation.response.body.$.id}}
+
+DELETE {{host}}/api/students/{{createStudent.response.body.$.id}}
+GET {{host}}/api/sessions/2147483647
+DELETE {{host}}/api/evaluations/{{createEvaluation.response.body.$.id}}
+DELETE {{host}}/api/sessions/{{createSession.response.body.$.id}}
+DELETE {{host}}/api/students/{{createStudent.response.body.$.id}}
+DELETE {{host}}/api/instructors/{{createInstructor.response.body.$.id}}
+GET {{host}}/learning/mvc
