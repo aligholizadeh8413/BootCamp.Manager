@@ -12,8 +12,11 @@ public class EvaluationRepository(BootcampDbContext db) : IEvaluationRepository
     // دریافت تکی Tracking دارد تا ویرایش با SaveChanges ثبت شود.
     public Task<Evaluation?> GetByIdAsync(int id, CancellationToken ct) =>
         db.Evaluations.Include(x => x.Instructor).Include(x => x.Participant).ThenInclude(p => p.Student).Include(x => x.Participant).ThenInclude(p => p.Session).FirstOrDefaultAsync(x => x.Id == id, ct);
-    public void Add(Evaluation entity) => db.Evaluations.Add(entity);
-    public void Remove(Evaluation entity) => db.Evaluations.Remove(entity);
-    public async Task SaveChangesAsync(CancellationToken ct) => await db.SaveChangesAsync(ct);
+    public void Add(Evaluation entity) => 
+        db.Evaluations.Add(entity);
+    public void Remove(Evaluation entity) => 
+        db.Evaluations.Remove(entity);
+    public async Task SaveChangesAsync(CancellationToken ct) => 
+        await db.SaveChangesAsync(ct);
     
 }

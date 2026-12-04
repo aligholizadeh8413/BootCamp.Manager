@@ -36,6 +36,7 @@ public class StudentService(IStudentRepository repository)
     }
     private async Task<Student> FindAsync(int id, CancellationToken ct) =>
         await repository.GetByIdAsync(id, ct) ?? throw new AppException(404, "فرد پیدا نشد.");
+        
     private async Task CheckEmailAsync(string email, int id, CancellationToken ct)
     {
         if ((await repository.GetAllAsync(ct)).Any(x => x.Id != id && x.Email == email.Trim().ToLowerInvariant()))

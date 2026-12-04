@@ -10,11 +10,11 @@ public class StudentsController(StudentService service) : ControllerBase
 {
     [HttpGet]
     public async Task<IActionResult> GetAll(CancellationToken ct) => 
-    Ok(await service.GetAllAsync(ct));
+        Ok(await service.GetAllAsync(ct));
 
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id, CancellationToken ct) => 
-    Ok(await service.GetByIdAsync(id, ct));
+        Ok(await service.GetByIdAsync(id, ct));
 
     [HttpPost]
     public async Task<IActionResult> Create(StudentRequest input, CancellationToken ct)
